@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories – RadiantRevive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fdf6f0;--dark:#2c1810;--primary:#8b3a52;--accent:#c9a96e;--blush:#f2d4c8;--text:#3d2b24}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text)}
+    .rr-nav{position:sticky;top:0;z-index:1000;background:var(--dark);height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;box-shadow:0 4px 20px rgba(44,24,16,.4)}
+    .rr-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:1px}
+    .rr-logo span{color:#fff;font-style:italic}
+    .rr-links{display:flex;gap:2rem;list-style:none}
+    .rr-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;position:relative;padding-bottom:4px;transition:color .3s}
+    .rr-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+    .rr-links a:hover{color:var(--accent)}.rr-links a:hover::after{width:100%}
+    .rr-nav-btns{display:flex;gap:.8rem}
+    .btn-ghost{border:1px solid var(--accent);color:var(--accent);background:transparent;padding:.4rem 1.2rem;border-radius:30px;font-size:.85rem;text-decoration:none;transition:all .3s}
+    .btn-ghost:hover{background:var(--accent);color:var(--dark)}
+    .btn-fill{background:var(--accent);color:var(--dark);border:none;padding:.4rem 1.2rem;border-radius:30px;font-size:.85rem;text-decoration:none;font-weight:700;transition:all .3s}
+    .btn-fill:hover{background:#b8944a}
+    .rr-dropdown{position:relative}
+    .rr-dropdown-menu{display:none;position:absolute;top:100%;left:0;background:var(--dark);min-width:200px;border-top:2px solid var(--accent);padding:.5rem 0;z-index:100}
+    .rr-dropdown:hover .rr-dropdown-menu{display:block}
+    .rr-dropdown-menu a{display:block;padding:.5rem 1.2rem;color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;transition:all .2s;text-transform:none;letter-spacing:0}
+    .rr-dropdown-menu a::after{display:none!important}
+    .rr-dropdown-menu a:hover{color:var(--accent);padding-left:1.6rem}
+
+    /* PAGE HEADER */
+    .page-header{background:linear-gradient(135deg,var(--dark) 0%,var(--primary) 100%);padding:4rem 3rem 3rem;animation:fadeDown .7s ease}
+    .breadcrumb-rr{margin-bottom:.5rem}
+    .breadcrumb-rr a{color:var(--accent);font-size:.85rem;text-decoration:none}
+    .breadcrumb-rr span{color:rgba(255,255,255,.5);font-size:.85rem;margin:0 .4rem}
+    .page-header h1{font-family:'Playfair Display',serif;color:#fff;font-size:clamp(2rem,4vw,3rem)}
+    .page-header p{color:var(--blush);margin-top:.5rem}
+
+    /* CATEGORY SHOWCASE */
+    .section{padding:4rem 3rem}
+    .section-label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;display:block}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--dark);margin-bottom:2.5rem}
+    .section-title::after{content:'';display:block;width:60px;height:3px;background:var(--accent);margin-top:.8rem}
+
+    /* BIG CAT GRID */
+    .big-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+    .big-cat-card{position:relative;border-radius:20px;overflow:hidden;height:380px;text-decoration:none;display:block;transition:transform .35s,box-shadow .35s;animation:fadeUp .7s ease both;box-shadow:0 8px 30px rgba(44,24,16,.12)}
+    .big-cat-card:nth-child(1){animation-delay:.1s}.big-cat-card:nth-child(2){animation-delay:.2s}.big-cat-card:nth-child(3){animation-delay:.3s}.big-cat-card:nth-child(4){animation-delay:.4s}
+    .big-cat-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(44,24,16,.2)}
+    .big-cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .big-cat-card:hover img{transform:scale(1.07)}
+    .big-cat-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(44,24,16,.75) 0%,transparent 60%)}
+    .big-cat-body{position:absolute;top:2rem;left:2rem;right:2rem}
+    .big-cat-tag{background:var(--accent);color:var(--dark);font-size:.7rem;padding:.3rem .8rem;border-radius:20px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:inline-block;margin-bottom:1rem}
+    .big-cat-body h2{font-family:'Playfair Display',serif;color:#fff;font-size:1.8rem;margin-bottom:.5rem}
+    .big-cat-body p{color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.5;margin-bottom:1.2rem}
+    .btn-cat{background:transparent;border:2px solid #fff;color:#fff;padding:.5rem 1.4rem;border-radius:30px;font-size:.85rem;display:inline-block;transition:all .3s}
+    .big-cat-card:hover .btn-cat{background:#fff;color:var(--dark)}
+    .cat-count{position:absolute;bottom:1.5rem;right:1.5rem;color:rgba(255,255,255,.6);font-size:.8rem;letter-spacing:1px}
+
+    /* BANNER ROW */
+    .promo-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:0 3rem 4rem}
+    .promo-card{border-radius:16px;padding:2rem;display:flex;flex-direction:column;justify-content:center}
+    .promo-card:first-child{background:linear-gradient(135deg,var(--primary),#c0556e)}
+    .promo-card:last-child{background:linear-gradient(135deg,var(--dark),#5c3a2c)}
+    .promo-card h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.5rem;margin-bottom:.5rem}
+    .promo-card p{color:rgba(255,255,255,.75);font-size:.9rem;margin-bottom:1.2rem}
+    .btn-promo{background:var(--accent);color:var(--dark);padding:.55rem 1.5rem;border-radius:30px;font-weight:700;font-size:.85rem;text-decoration:none;display:inline-block;transition:all .3s}
+    .btn-promo:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,169,110,.4)}
+
+    /* FOOTER */
+    .rr-footer{background:var(--dark);color:rgba(255,255,255,.6);padding:2rem 3rem;text-align:center;font-size:.85rem;margin-top:0}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--accent);margin-bottom:.4rem}
+    .rr-footer a{color:var(--accent);text-decoration:none}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:768px){.rr-links{display:none}.rr-nav{padding:0 1.5rem}.section{padding:3rem 1.5rem}.big-cat-grid{grid-template-columns:1fr}.promo-row{grid-template-columns:1fr;padding:0 1.5rem 3rem}}
+  </style>
+</head>
+<body>
+
+  <nav class="rr-nav">
+    <a href="index.html" class="rr-logo">Radiant<span>Revive</span></a>
+    <ul class="rr-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="rr-dropdown">
+        <a href="home.html">Categories ▾</a>
+        <div class="rr-dropdown-menu">
+          <a href="grooming.html">Beauty &amp; Grooming</a>
+          <a href="makeup.html">Makeup</a>
+          <a href="accessories.html">Accessories</a>
+          <a href="hygiene.html">Hygiene</a>
+        </div>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="rr-nav-btns">
+      <a href="login.html" class="btn-ghost">Login</a>
+      <a href="signUp.html" class="btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="breadcrumb-rr"><a href="index.html">Home</a><span>/</span><span style="color:#fff">All Categories</span></div>
+    <h1>Shop All Categories</h1>
+    <p>Curated collections for every beauty need</p>
+  </div>
+
+  <section class="section">
+    <span class="section-label">Discover</span>
+    <h2 class="section-title">Our Collections</h2>
+    <div class="big-cat-grid">
+      <a href="grooming.html" class="big-cat-card">
+        <img src="https://picsum.photos/seed/grooming/700/500" alt="Grooming">
+        <div class="big-cat-overlay"></div>
+        <div class="big-cat-body">
+          <span class="big-cat-tag">5 Products</span>
+          <h2>Beauty &amp; Grooming</h2>
+          <p>Skincare, hair care, and nail care products for your daily routine.</p>
+          <span class="btn-cat">Explore →</span>
+        </div>
+        <span class="cat-count">Skincare · Hair · Nails</span>
+      </a>
+      <a href="makeup.html" class="big-cat-card">
+        <img src="https://picsum.photos/seed/makeupcat/700/500" alt="Makeup">
+        <div class="big-cat-overlay"></div>
+        <div class="big-cat-body">
+          <span class="big-cat-tag">5 Products</span>
+          <h2>Makeup</h2>
+          <p>Foundation, lip, eye makeup and more for a flawless look.</p>
+          <span class="btn-cat">Explore →</span>
+        </div>
+        <span class="cat-count">Foundation · Lips · Eyes</span>
+      </a>
+      <a href="accessories.html" class="big-cat-card">
+        <img src="https://picsum.photos/seed/accessoriescat/700/500" alt="Accessories">
+        <div class="big-cat-overlay"></div>
+        <div class="big-cat-body">
+          <span class="big-cat-tag">5 Products</span>
+          <h2>Accessories</h2>
+          <p>Earrings, bags, bracelets and more to complete your look.</p>
+          <span class="btn-cat">Explore →</span>
+        </div>
+        <span class="cat-count">Earrings · Bags · Bracelets</span>
+      </a>
+      <a href="hygiene.html" class="big-cat-card">
+        <img src="https://picsum.photos/seed/hygienecat/700/500" alt="Hygiene">
+        <div class="big-cat-overlay"></div>
+        <div class="big-cat-body">
+          <span class="big-cat-tag">5 Products</span>
+          <h2>Hygiene</h2>
+          <p>Personal care and hygiene essentials for daily freshness.</p>
+          <span class="btn-cat">Explore →</span>
+        </div>
+        <span class="cat-count">Wax · Handwash · Body</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="promo-row">
+    <div class="promo-card">
+      <h3>New Arrivals 🌸</h3>
+      <p>Fresh products added this week. Be the first to explore our latest collection.</p>
+      <a href="makeup.html" class="btn-promo">View New Arrivals</a>
+    </div>
+    <div class="promo-card">
+      <h3>Bestsellers 🔥</h3>
+      <p>Products loved by thousands. Shop our most popular items before they sell out.</p>
+      <a href="grooming.html" class="btn-promo">Shop Bestsellers</a>
+    </div>
+  </div>
+
+  <footer class="rr-footer">
+    <div class="footer-brand">RadiantRevive</div>
+    <p>© 2025 RadiantRevive. All rights reserved. | <a href="contact.html">Contact Us</a></p>
+  </footer>
+
+</body>
+</html>

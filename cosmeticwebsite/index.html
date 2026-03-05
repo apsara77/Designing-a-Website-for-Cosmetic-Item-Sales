@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadiantRevive – Luxury Cosmetics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fdf6f0;--dark:#2c1810;--primary:#8b3a52;--accent:#c9a96e;--blush:#f2d4c8;--text:#3d2b24}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+    /* NAV */
+    .rr-nav{position:sticky;top:0;z-index:1000;background:var(--dark);height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;box-shadow:0 4px 20px rgba(44,24,16,.4)}
+    .rr-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:1px}
+    .rr-logo span{color:#fff;font-style:italic}
+    .rr-links{display:flex;gap:2rem;list-style:none}
+    .rr-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;position:relative;padding-bottom:4px;transition:color .3s}
+    .rr-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+    .rr-links a:hover{color:var(--accent)}.rr-links a:hover::after{width:100%}
+    .rr-nav-btns{display:flex;gap:.8rem}
+    .btn-ghost{border:1px solid var(--accent);color:var(--accent);background:transparent;padding:.4rem 1.2rem;border-radius:30px;font-size:.85rem;cursor:pointer;text-decoration:none;transition:all .3s}
+    .btn-ghost:hover{background:var(--accent);color:var(--dark)}
+    .btn-fill{background:var(--accent);color:var(--dark);border:none;padding:.4rem 1.2rem;border-radius:30px;font-size:.85rem;cursor:pointer;text-decoration:none;transition:all .3s;font-weight:700}
+    .btn-fill:hover{background:#b8944a;transform:translateY(-1px)}
+    .rr-dropdown{position:relative}
+    .rr-dropdown-menu{display:none;position:absolute;top:100%;left:0;background:var(--dark);min-width:200px;border-top:2px solid var(--accent);padding:.5rem 0;z-index:100}
+    .rr-dropdown:hover .rr-dropdown-menu{display:block}
+    .rr-dropdown-menu a{display:block;padding:.5rem 1.2rem;color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;transition:all .2s;text-transform:none;letter-spacing:0}
+    .rr-dropdown-menu a::after{display:none!important}
+    .rr-dropdown-menu a:hover{color:var(--accent);padding-left:1.6rem}
+
+    /* HERO */
+    .hero{position:relative;height:92vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#2c1810 0%,#5c2436 50%,#8b3a52 100%)}
+    .hero-overlay{position:absolute;inset:0;background:url('https://picsum.photos/seed/cosmetics/1400/900') center/cover no-repeat;opacity:.15}
+    .hero-shapes{position:absolute;inset:0;pointer-events:none}
+    .hero-shapes::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.15),transparent);top:-100px;right:10%;animation:pulse 6s ease-in-out infinite}
+    .hero-shapes::after{content:'';position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(139,58,82,.3),transparent);bottom:50px;right:25%;animation:pulse 8s ease-in-out infinite reverse}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+    .hero-content{position:relative;z-index:1;padding:0 5rem;max-width:650px;animation:fadeUp .9s ease both}
+    .hero-tag{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:block}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);color:#fff;line-height:1.15;margin-bottom:1.5rem}
+    .hero h1 em{color:var(--accent);font-style:italic}
+    .hero p{color:rgba(255,255,255,.75);font-size:1.05rem;margin-bottom:2rem;line-height:1.7}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn-primary-rr{background:var(--accent);color:var(--dark);padding:.8rem 2.2rem;border:none;border-radius:40px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:all .3s}
+    .btn-primary-rr:hover{background:#b8944a;transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,169,110,.4)}
+    .btn-outline-rr{border:2px solid #fff;color:#fff;padding:.8rem 2.2rem;border-radius:40px;font-size:.95rem;cursor:pointer;text-decoration:none;transition:all .3s}
+    .btn-outline-rr:hover{background:#fff;color:var(--dark)}
+    .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:.75rem;letter-spacing:2px;text-align:center;animation:bounce 2s infinite}
+    .hero-scroll::before{content:'';display:block;width:1px;height:50px;background:rgba(255,255,255,.3);margin:0 auto .8rem;animation:growLine 2s infinite}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+    @keyframes growLine{0%,100%{height:50px;opacity:.3}50%{height:70px;opacity:.7}}
+
+    /* FEATURES STRIP */
+    .features-strip{background:var(--dark);padding:2.5rem 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .feature-item{text-align:center}
+    .feature-icon{font-size:1.6rem;margin-bottom:.5rem}
+    .feature-title{color:var(--accent);font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+    .feature-desc{color:rgba(255,255,255,.6);font-size:.8rem}
+
+    /* SECTIONS */
+    .section{padding:5rem 3rem}
+    .section-label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;display:block}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);color:var(--dark);margin-bottom:3rem;position:relative}
+    .section-title::after{content:'';display:block;width:60px;height:3px;background:var(--accent);margin-top:.8rem}
+
+    /* CATEGORIES */
+    .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem}
+    .cat-card{position:relative;height:320px;border-radius:16px;overflow:hidden;cursor:pointer;text-decoration:none;display:block;transition:transform .35s;animation:fadeUp .7s ease both}
+    .cat-card:nth-child(1){animation-delay:.1s}.cat-card:nth-child(2){animation-delay:.2s}.cat-card:nth-child(3){animation-delay:.3s}.cat-card:nth-child(4){animation-delay:.4s}
+    .cat-card:hover{transform:translateY(-6px)}
+    .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .cat-card:hover img{transform:scale(1.08)}
+    .cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,24,16,.85) 0%,transparent 60%)}
+    .cat-info{position:absolute;bottom:1.5rem;left:1.5rem}
+    .cat-info h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;margin-bottom:.3rem}
+    .cat-info span{color:var(--accent);font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+
+    /* MARQUEE */
+    .marquee-wrap{background:var(--accent);padding:.8rem 0;overflow:hidden}
+    .marquee-track{display:flex;gap:3rem;animation:marquee 18s linear infinite;white-space:nowrap}
+    .marquee-item{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);font-weight:600;flex-shrink:0}
+    .marquee-dot{color:var(--dark);opacity:.4;flex-shrink:0}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* TESTIMONIAL */
+    .testimonial-wrap{background:var(--blush);padding:4rem 3rem;text-align:center}
+    .testimonial-quote{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--dark);max-width:600px;margin:0 auto 1.5rem}
+    .testimonial-author{color:var(--primary);font-weight:700;font-size:.9rem;letter-spacing:2px}
+    .testimonial-stars{color:var(--accent);font-size:1.1rem;margin-bottom:1rem}
+
+    /* PRODUCT PREVIEW */
+    .product-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}
+    .prod-mini{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(44,24,16,.07);transition:transform .3s,box-shadow .3s;animation:fadeUp .6s ease both}
+    .prod-mini:hover{transform:translateY(-6px);box-shadow:0 14px 35px rgba(44,24,16,.14)}
+    .prod-mini img{width:100%;height:190px;object-fit:cover}
+    .prod-mini-body{padding:1rem 1.2rem}
+    .prod-mini-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:.3rem}
+    .prod-mini-price{color:var(--primary);font-weight:700;font-size:1rem}
+
+    /* BANNER */
+    .offer-banner{background:linear-gradient(135deg,var(--primary),#c0556e);border-radius:20px;padding:3rem;display:flex;justify-content:space-between;align-items:center;margin:0 3rem 2rem}
+    .offer-text h2{font-family:'Playfair Display',serif;color:#fff;font-size:2rem;margin-bottom:.5rem}
+    .offer-text p{color:rgba(255,255,255,.8)}
+    .offer-badge{background:var(--accent);color:var(--dark);font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;padding:1rem 1.5rem;border-radius:50%;line-height:1}
+
+    /* FOOTER */
+    .rr-footer{background:var(--dark);color:rgba(255,255,255,.6);padding:3rem;margin-top:0}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--accent);margin-bottom:1rem}
+    .footer-desc{font-size:.85rem;line-height:1.7;max-width:280px}
+    .footer-col h4{color:#fff;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem}
+    .footer-col ul{list-style:none}
+    .footer-col ul li{margin-bottom:.6rem}
+    .footer-col ul li a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.85rem;transition:color .3s}
+    .footer-col ul li a:hover{color:var(--accent)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;text-align:center;font-size:.8rem}
+    .footer-bottom a{color:var(--accent);text-decoration:none}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:768px){.rr-nav{padding:0 1.5rem}.rr-links{display:none}.hero-content{padding:0 2rem}.section{padding:3rem 1.5rem}.features-strip{grid-template-columns:repeat(2,1fr)}.cat-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr}.offer-banner{flex-direction:column;gap:1.5rem;margin:0 1.5rem 2rem}}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="rr-nav">
+    <a href="index.html" class="rr-logo">Radiant<span>Revive</span></a>
+    <ul class="rr-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="rr-dropdown">
+        <a href="home.html">Categories ▾</a>
+        <div class="rr-dropdown-menu">
+          <a href="grooming.html">Beauty &amp; Grooming</a>
+          <a href="makeup.html">Makeup</a>
+          <a href="accessories.html">Accessories</a>
+          <a href="hygiene.html">Hygiene</a>
+        </div>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="rr-nav-btns">
+      <a href="login.html" class="btn-ghost">Login</a>
+      <a href="signUp.html" class="btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-shapes"></div>
+    <div class="hero-content">
+      <span class="hero-tag">✦ New Collection 2025</span>
+      <h1>Reveal Your <em>Radiant</em> Beauty</h1>
+      <p>Discover premium cosmetics, skincare, and accessories curated for every skin type. Luxury beauty made accessible.</p>
+      <div class="hero-btns">
+        <a href="home.html" class="btn-primary-rr">Shop Now</a>
+        <a href="contact.html" class="btn-outline-rr">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">✦ Free Shipping on Orders Over ₹999</span>
+      <span class="marquee-dot">◆</span>
+      <span class="marquee-item">Exclusive Deals Every Week</span>
+      <span class="marquee-dot">◆</span>
+      <span class="marquee-item">100% Cruelty-Free Products</span>
+      <span class="marquee-dot">◆</span>
+      <span class="marquee-item">Authentic Luxury Brands</span>
+      <span class="marquee-dot">◆</span>
+      <span class="marquee-item">✦ Free Shipping on Orders Over ₹999</span>
+      <span class="marquee-dot">◆</span>
+      <span class="marquee-item">Exclusive Deals Every Week</span>
+      <span class="marquee-dot">◆</span>
+      <span class="marquee-item">100% Cruelty-Free Products</span>
+      <span class="marquee-dot">◆</span>
+      <span class="marquee-item">Authentic Luxury Brands</span>
+      <span class="marquee-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Free Delivery</div>
+      <div class="feature-desc">On all orders above ₹999</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌿</div>
+      <div class="feature-title">100% Natural</div>
+      <div class="feature-desc">Cruelty-free ingredients</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">↩️</div>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-desc">30-day hassle-free returns</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Secure Payment</div>
+      <div class="feature-desc">100% secure transactions</div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <span class="section-label">Browse By</span>
+    <h2 class="section-title">Shop Categories</h2>
+    <div class="cat-grid">
+      <a href="grooming.html" class="cat-card">
+        <img src="https://picsum.photos/seed/skincare/600/400" alt="Grooming">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Beauty &amp; Grooming</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+      <a href="makeup.html" class="cat-card">
+        <img src="https://picsum.photos/seed/makeup/600/400" alt="Makeup">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Makeup</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+      <a href="accessories.html" class="cat-card">
+        <img src="https://picsum.photos/seed/jewelry/600/400" alt="Accessories">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Accessories</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+      <a href="hygiene.html" class="cat-card">
+        <img src="https://picsum.photos/seed/hygiene/600/400" alt="Hygiene">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Hygiene</h3>
+          <span>Explore Collection →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- OFFER BANNER -->
+  <div class="offer-banner">
+    <div class="offer-text">
+      <h2>Monsoon Beauty Sale 🌸</h2>
+      <p>Use code <strong style="color:#fff">REVIVE25</strong> at checkout for extra savings on all skincare.</p>
+      <a href="grooming.html" class="btn-primary-rr" style="margin-top:1rem;display:inline-block">Shop Sale</a>
+    </div>
+    <div class="offer-badge">25%<br><span style="font-size:1rem">OFF</span></div>
+  </div>
+
+  <!-- BESTSELLERS PREVIEW -->
+  <section class="section" style="padding-top:2rem">
+    <span class="section-label">Top Picks</span>
+    <h2 class="section-title">Bestsellers</h2>
+    <div class="product-row">
+      <div class="prod-mini">
+        <img src="https://picsum.photos/seed/foundation/400/300" alt="Foundation">
+        <div class="prod-mini-body">
+          <div class="prod-mini-name">Velvet Glow Foundation</div>
+          <div class="prod-mini-price">₹899 <small style="color:#bbb;text-decoration:line-through;font-size:.8rem">₹1200</small></div>
+        </div>
+      </div>
+      <div class="prod-mini">
+        <img src="https://picsum.photos/seed/lipstick/400/300" alt="Lip">
+        <div class="prod-mini-body">
+          <div class="prod-mini-name">Matte Luxe Lipstick</div>
+          <div class="prod-mini-price">₹499 <small style="color:#bbb;text-decoration:line-through;font-size:.8rem">₹699</small></div>
+        </div>
+      </div>
+      <div class="prod-mini">
+        <img src="https://picsum.photos/seed/serum/400/300" alt="Serum">
+        <div class="prod-mini-body">
+          <div class="prod-mini-name">Vitamin C Brightening Serum</div>
+          <div class="prod-mini-price">₹1299 <small style="color:#bbb;text-decoration:line-through;font-size:.8rem">₹1800</small></div>
+        </div>
+      </div>
+      <div class="prod-mini">
+        <img src="https://picsum.photos/seed/bracelet/400/300" alt="Bracelet">
+        <div class="prod-mini-body">
+          <div class="prod-mini-name">Gold-Tone Charm Bracelet</div>
+          <div class="prod-mini-price">₹649 <small style="color:#bbb;text-decoration:line-through;font-size:.8rem">₹899</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <div class="testimonial-wrap">
+    <div class="testimonial-stars">★★★★★</div>
+    <p class="testimonial-quote">"RadiantRevive completely transformed my skincare routine. The products are luxurious, effective, and I get compliments every single day!"</p>
+    <div class="testimonial-author">— PRIYA S., MUMBAI</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="rr-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">RadiantRevive</div>
+        <p class="footer-desc">Your destination for premium cosmetics, skincare, and beauty accessories. Look good, feel amazing.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="grooming.html">Beauty &amp; Grooming</a></li>
+          <li><a href="makeup.html">Makeup</a></li>
+          <li><a href="accessories.html">Accessories</a></li>
+          <li><a href="hygiene.html">Hygiene</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signUp.html">Sign Up</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <a href="index.html">RadiantRevive</a>. All rights reserved. Made with ♥ for beauty lovers.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

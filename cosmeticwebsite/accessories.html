@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessories – RadiantRevive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fdf6f0;--dark:#2c1810;--primary:#8b3a52;--accent:#c9a96e;--blush:#f2d4c8;--text:#3d2b24}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text)}
+    .rr-nav{position:sticky;top:0;z-index:1000;background:var(--dark);height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;box-shadow:0 4px 20px rgba(44,24,16,.4)}
+    .rr-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:1px}
+    .rr-logo span{color:#fff;font-style:italic}
+    .rr-links{display:flex;gap:2rem;list-style:none}
+    .rr-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;position:relative;padding-bottom:4px;transition:color .3s}
+    .rr-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+    .rr-links a:hover{color:var(--accent)}.rr-links a:hover::after{width:100%}
+    .rr-nav-btns{display:flex;gap:.8rem}
+    .btn-ghost{border:1px solid var(--accent);color:var(--accent);background:transparent;padding:.4rem 1.2rem;border-radius:30px;font-size:.85rem;text-decoration:none;transition:all .3s}
+    .btn-ghost:hover{background:var(--accent);color:var(--dark)}
+    .btn-fill{background:var(--accent);color:var(--dark);border:none;padding:.4rem 1.2rem;border-radius:30px;font-size:.85rem;text-decoration:none;font-weight:700;transition:all .3s}
+    .btn-fill:hover{background:#b8944a}
+    .rr-dropdown{position:relative}
+    .rr-dropdown-menu{display:none;position:absolute;top:100%;left:0;background:var(--dark);min-width:200px;border-top:2px solid var(--accent);padding:.5rem 0;z-index:100}
+    .rr-dropdown:hover .rr-dropdown-menu{display:block}
+    .rr-dropdown-menu a{display:block;padding:.5rem 1.2rem;color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;transition:all .2s;text-transform:none;letter-spacing:0}
+    .rr-dropdown-menu a::after{display:none!important}
+    .rr-dropdown-menu a:hover{color:var(--accent);padding-left:1.6rem}
+    .page-header{background:linear-gradient(135deg,#3d2800 0%,#7a5520 50%,#c9a96e 100%);padding:4rem 3rem 3rem;position:relative;overflow:hidden;animation:fadeDown .7s ease}
+    .page-header::after{content:'💍';position:absolute;right:3rem;bottom:-1rem;font-size:8rem;opacity:.1}
+    .breadcrumb-rr{margin-bottom:.5rem}
+    .breadcrumb-rr a{color:rgba(255,255,255,.7);font-size:.85rem;text-decoration:none}
+    .breadcrumb-rr span{color:rgba(255,255,255,.4);font-size:.85rem;margin:0 .4rem}
+    .page-header h1{font-family:'Playfair Display',serif;color:#fff;font-size:clamp(2rem,4vw,3rem);margin-bottom:.5rem}
+    .page-header p{color:rgba(255,255,255,.8);max-width:500px;line-height:1.6}
+    .header-stats{display:flex;gap:2rem;margin-top:1.5rem}
+    .hstat{color:rgba(255,255,255,.7);font-size:.85rem}
+    .hstat strong{color:#fff;display:block;font-size:1.1rem}
+    .filter-bar{background:#fff;border-bottom:1px solid #eeddd5;padding:.8rem 3rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    .filter-label{font-size:.8rem;font-weight:700;color:var(--dark);letter-spacing:1px;text-transform:uppercase;margin-right:.5rem}
+    .filter-btn{border:1px solid #ddd;background:#fff;padding:.35rem .9rem;border-radius:20px;font-size:.8rem;cursor:pointer;transition:all .3s;color:var(--text)}
+    .filter-btn.active,.filter-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .sort-select{margin-left:auto;border:1px solid #ddd;padding:.35rem .7rem;border-radius:20px;font-size:.8rem;color:var(--text);outline:none}
+    .section{padding:3rem}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem}
+    .product-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(44,24,16,.08);transition:transform .35s,box-shadow .35s;animation:fadeUp .6s ease both}
+    .product-card:nth-child(1){animation-delay:.1s}.product-card:nth-child(2){animation-delay:.2s}.product-card:nth-child(3){animation-delay:.3s}.product-card:nth-child(4){animation-delay:.4s}.product-card:nth-child(5){animation-delay:.5s}
+    .product-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(44,24,16,.15)}
+    .product-img-wrap{position:relative;overflow:hidden;height:220px}
+    .product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .product-card:hover .product-img-wrap img{transform:scale(1.07)}
+    .product-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:var(--dark);font-size:.7rem;padding:.25rem .7rem;border-radius:30px;letter-spacing:1px;font-weight:700}
+    .wishlist-btn{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(255,255,255,.9);border:none;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .wishlist-btn:hover{background:var(--primary);color:#fff}
+    .product-info{padding:1.2rem 1.4rem 1.5rem}
+    .product-category{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+    .product-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark);margin-bottom:.4rem;line-height:1.3}
+    .product-desc{font-size:.83rem;color:#7a5c52;line-height:1.5;margin-bottom:.8rem}
+    .stars{color:var(--accent);font-size:.8rem;margin-bottom:.8rem}
+    .stars span{color:#999;font-size:.75rem;margin-left:.3rem}
+    .product-footer{display:flex;align-items:center;justify-content:space-between}
+    .product-price{font-size:1.2rem;font-weight:700;color:var(--primary)}
+    .product-price small{font-size:.75rem;text-decoration:line-through;color:#bbb;margin-left:.3rem;font-weight:400}
+    .btn-cart{background:var(--dark);color:#fff;border:none;padding:.45rem 1.1rem;border-radius:30px;font-size:.8rem;cursor:pointer;transition:all .3s;font-family:'Lato',sans-serif}
+    .btn-cart:hover{background:var(--primary);transform:scale(1.05)}
+    .btn-cart.added{background:var(--accent);color:var(--dark)}
+    .toast{position:fixed;bottom:2rem;right:2rem;background:var(--dark);color:#fff;padding:.8rem 1.5rem;border-radius:30px;font-size:.85rem;transform:translateY(100px);opacity:0;transition:all .4s;z-index:9999;border-left:3px solid var(--accent)}
+    .toast.show{transform:translateY(0);opacity:1}
+    .rr-footer{background:var(--dark);color:rgba(255,255,255,.6);padding:2rem 3rem;text-align:center;font-size:.85rem;margin-top:2rem}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--accent);margin-bottom:.4rem}
+    .rr-footer a{color:var(--accent);text-decoration:none}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:768px){.rr-links{display:none}.rr-nav{padding:0 1.5rem}.section{padding:2rem 1.5rem}.filter-bar{padding:.8rem 1.5rem}.page-header{padding:3rem 1.5rem 2rem}}
+  </style>
+</head>
+<body>
+
+  <nav class="rr-nav">
+    <a href="index.html" class="rr-logo">Radiant<span>Revive</span></a>
+    <ul class="rr-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="rr-dropdown">
+        <a href="home.html">Categories ▾</a>
+        <div class="rr-dropdown-menu">
+          <a href="grooming.html">Beauty &amp; Grooming</a>
+          <a href="makeup.html">Makeup</a>
+          <a href="accessories.html">Accessories</a>
+          <a href="hygiene.html">Hygiene</a>
+        </div>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="rr-nav-btns">
+      <a href="login.html" class="btn-ghost">Login</a>
+      <a href="signUp.html" class="btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="breadcrumb-rr"><a href="index.html">Home</a><span>/</span><a href="home.html">Categories</a><span>/</span><span style="color:#fff">Accessories</span></div>
+    <h1>Fashion Accessories</h1>
+    <p>Discover handpicked earrings, bags, bracelets, and more to complete every look with elegance.</p>
+    <div class="header-stats">
+      <div class="hstat"><strong>5</strong>Products</div>
+      <div class="hstat"><strong>4.7★</strong>Avg Rating</div>
+      <div class="hstat"><strong>Free</strong>Shipping ₹999+</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Earrings</button>
+    <button class="filter-btn">Bags</button>
+    <button class="filter-btn">Bracelets</button>
+    <button class="filter-btn">Rings</button>
+    <select class="sort-select">
+      <option>Sort: Featured</option>
+      <option>Price: Low to High</option>
+      <option>Best Rating</option>
+    </select>
+  </div>
+
+  <section class="section">
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://picsum.photos/seed/goldearrings/400/300" alt="Earrings">
+          <span class="product-badge">HOT</span>
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Earrings</div>
+          <div class="product-name">Pearl Drop Statement Earrings</div>
+          <div class="product-desc">Freshwater pearl drops with gold-plated brass. Hypoallergenic hooks, perfect for all occasions.</div>
+          <div class="stars">★★★★★ <span>(156 reviews)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹599 <small>₹799</small></div>
+            <button class="btn-cart" onclick="addCart(this,'Pearl Earrings')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://picsum.photos/seed/handbag/400/300" alt="Bag">
+          <span class="product-badge">NEW</span>
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Bags</div>
+          <div class="product-name">Mini Croc-Texture Crossbody Bag</div>
+          <div class="product-desc">Compact and stylish crossbody bag with adjustable strap and gold-tone hardware.</div>
+          <div class="stars">★★★★★ <span>(89 reviews)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹1,499 <small>₹2,000</small></div>
+            <button class="btn-cart" onclick="addCart(this,'Crossbody Bag')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://picsum.photos/seed/charm-bracelet/400/300" alt="Bracelet">
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Bracelets</div>
+          <div class="product-name">Gold-Tone Floral Charm Bracelet</div>
+          <div class="product-desc">Delicate adjustable bracelet with floral charms. Tarnish-resistant, gift-ready packaging.</div>
+          <div class="stars">★★★★☆ <span>(112 reviews)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹649 <small>₹899</small></div>
+            <button class="btn-cart" onclick="addCart(this,'Charm Bracelet')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://picsum.photos/seed/stud-earrings/400/300" alt="Stud Earrings">
+          <span class="product-badge">SALE</span>
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Earrings</div>
+          <div class="product-name">Crystal Stud Earring Set (6 Pairs)</div>
+          <div class="product-desc">Versatile set of crystal and pearl studs for everyday and occasion wear. Gift box included.</div>
+          <div class="stars">★★★★★ <span>(201 reviews)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹449 <small>₹699</small></div>
+            <button class="btn-cart" onclick="addCart(this,'Stud Earring Set')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://picsum.photos/seed/tote-bag/400/300" alt="Tote Bag">
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Bags</div>
+          <div class="product-name">Canvas Printed Tote Bag</div>
+          <div class="product-desc">Spacious floral-print canvas tote with inner zipper pocket and reinforced handles.</div>
+          <div class="stars">★★★★☆ <span>(73 reviews)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹349 <small>₹499</small></div>
+            <button class="btn-cart" onclick="addCart(this,'Canvas Tote Bag')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="toast" class="toast">✓ Added to cart!</div>
+
+  <footer class="rr-footer">
+    <div class="footer-brand">RadiantRevive</div>
+    <p>© 2025 RadiantRevive. | <a href="index.html">Home</a> · <a href="home.html">Categories</a> · <a href="contact.html">Contact</a></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+        btn.style.color = btn.textContent === '♥' ? '#e74c3c' : '';
+      });
+    });
+    function addCart(btn, name) {
+      btn.textContent = '✓ Added!';
+      btn.classList.add('added');
+      const toast = document.getElementById('toast');
+      toast.textContent = `✓ "${name}" added to cart!`;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => { btn.textContent = 'Add to Cart'; btn.classList.remove('added'); }, 500);
+      }, 2500);
+    }
+  </script>
+</body>
+</html>

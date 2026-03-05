@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – RadiantRevive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fdf6f0;--dark:#2c1810;--primary:#8b3a52;--accent:#c9a96e;--blush:#f2d4c8}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Lato',sans-serif;min-height:100vh;display:flex;overflow:hidden}
+    /* LEFT PANEL */
+    .left-panel{flex:1;background:linear-gradient(135deg,var(--dark) 0%,var(--primary) 100%);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem;overflow:hidden}
+    .left-panel::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.12),transparent);top:-100px;left:-100px;animation:pulse 8s ease-in-out infinite}
+    .left-panel::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),transparent);bottom:100px;right:-50px;animation:pulse 6s ease-in-out infinite reverse}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+    .panel-img{position:absolute;inset:0;opacity:.2;background:url('https://picsum.photos/seed/beauty2/800/1000') center/cover}
+    .panel-content{position:relative;z-index:1;animation:fadeUp .9s ease}
+    .panel-brand{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:.5rem}
+    .panel-brand span{color:#fff;font-style:italic}
+    .panel-tagline{color:rgba(255,255,255,.7);font-size:1rem;margin-bottom:2rem;line-height:1.6}
+    .panel-dots{display:flex;gap:.5rem}
+    .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+    .dot.active{background:var(--accent);width:24px;border-radius:4px}
+    /* FLOATING CARDS */
+    .float-card{position:absolute;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:.8rem 1.2rem;animation:floatCard 4s ease-in-out infinite}
+    .float-card:nth-child(1){top:20%;right:2rem;animation-delay:0s}
+    .float-card:nth-child(2){top:45%;left:2rem;animation-delay:1.5s}
+    .float-card-label{color:rgba(255,255,255,.6);font-size:.7rem;letter-spacing:1px;text-transform:uppercase}
+    .float-card-val{color:#fff;font-weight:700;font-size:1rem}
+    @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    /* RIGHT PANEL - FORM */
+    .right-panel{width:480px;background:#fff;display:flex;align-items:center;justify-content:center;padding:3rem}
+    .form-card{width:100%;animation:fadeUp .8s ease}
+    .form-logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--primary);margin-bottom:.3rem}
+    .form-sub{color:#999;font-size:.85rem;margin-bottom:2.5rem}
+    .form-label-rr{font-size:.82rem;font-weight:700;color:var(--dark);margin-bottom:.4rem;display:block;letter-spacing:.5px;text-transform:uppercase}
+    .form-group{margin-bottom:1.3rem}
+    .input-wrap{position:relative}
+    .input-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none}
+    .form-input{width:100%;padding:.75rem 1rem .75rem 2.8rem;border:2px solid #eeddd5;border-radius:10px;font-size:.95rem;transition:border-color .3s,box-shadow .3s;outline:none;font-family:'Lato',sans-serif;color:var(--dark)}
+    .form-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(139,58,82,.08)}
+    .form-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+    .checkbox-label{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:#666;cursor:pointer}
+    .forgot-link{color:var(--primary);font-size:.85rem;text-decoration:none;font-weight:600}
+    .forgot-link:hover{text-decoration:underline}
+    .btn-form{width:100%;background:var(--primary);color:#fff;border:none;padding:.9rem;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;letter-spacing:.5px}
+    .btn-form:hover{background:#7a2e44;transform:translateY(-1px);box-shadow:0 8px 25px rgba(139,58,82,.3)}
+    .divider{display:flex;align-items:center;gap:1rem;margin:1.5rem 0}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:#eee}
+    .divider span{color:#bbb;font-size:.8rem}
+    .social-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+    .btn-social{border:2px solid #eee;background:#fff;padding:.65rem;border-radius:10px;font-size:.85rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--dark)}
+    .btn-social:hover{border-color:var(--primary);background:rgba(139,58,82,.04)}
+    .form-alt{text-align:center;font-size:.85rem;color:#999}
+    .form-alt a{color:var(--primary);text-decoration:none;font-weight:700}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:768px){.left-panel{display:none}.right-panel{width:100%;padding:2rem}}
+  </style>
+</head>
+<body>
+  <div class="left-panel">
+    <div class="panel-img"></div>
+    <div class="float-card">
+      <div class="float-card-label">Today's Offer</div>
+      <div class="float-card-val">25% OFF 🎁</div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-label">Members</div>
+      <div class="float-card-val">50K+ 💖</div>
+    </div>
+    <div class="panel-content">
+      <div class="panel-brand">Radiant<span>Revive</span></div>
+      <p class="panel-tagline">Welcome back! Log in to access exclusive deals, track your orders, and manage your wishlist.</p>
+      <div class="panel-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="form-card">
+      <div class="form-logo">Welcome Back 👋</div>
+      <p class="form-sub">Sign in to your RadiantRevive account</p>
+
+      <div class="social-row">
+        <button class="btn-social">🇬 Google</button>
+        <button class="btn-social">📘 Facebook</button>
+      </div>
+
+      <div class="divider"><span>or continue with email</span></div>
+
+      <div class="form-group">
+        <label class="form-label-rr">Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉️</span>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label-rr">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" placeholder="••••••••">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="checkbox-label">
+          <input type="checkbox"> Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+      <button class="btn-form">Sign In →</button>
+      <p class="form-alt" style="margin-top:1.5rem">Don't have an account? <a href="signUp.html">Create one →</a></p>
+    </div>
+  </div>
+</body>
+</html>
